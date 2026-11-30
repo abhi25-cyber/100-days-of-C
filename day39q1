@@ -1,0 +1,48 @@
+
+#include <stdio.h>
+
+int main() {
+    int r, c, i, j, flag = 1;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &r, &c);
+
+    int arr[r][c];
+
+    printf("Enter matrix elements:\n");
+
+    // Input matrix
+    for(i = 0; i < r; i++) {
+        for(j = 0; j < c; j++) {
+            scanf("%d", &arr[i][j]);
+        }
+    }
+
+    // Check diagonal elements
+    if(r != c) {
+        printf("False");
+        return 0;
+    }
+
+    for(i = 0; i < r; i++) {
+        for(j = i + 1; j < r; j++) {
+            if(arr[i][i] == arr[j][j]) {
+                flag = 0;
+                break;
+            }
+        }
+
+        if(flag == 0) {
+            break;
+        }
+    }
+
+    if(flag == 1) {
+        printf("True");
+    }
+    else {
+        printf("False");
+    }
+
+    return 0;
+}
