@@ -1,0 +1,40 @@
+
+#include <stdio.h>
+
+int main() {
+    char str[200], word[100];
+    int i = 0, j = 0, max = 0, len = 0;
+
+    printf("Enter a sentence: ");
+    scanf("%199[^\n]", str);
+
+    while (1) {
+        if (str[i] != ' ' && str[i] != '\0') {
+            len++;
+        }
+        else {
+            if (len > max) {
+                max = len;
+                j = i - len;
+            }
+
+            len = 0;
+        }
+
+        if (str[i] == '\0') {
+            break;
+        }
+
+        i++;
+    }
+
+    for (i = 0; i < max; i++) {
+        word[i] = str[j + i];
+    }
+
+    word[max] = '\0';
+
+    printf("Longest word: %s", word);
+
+    return 0;
+}
